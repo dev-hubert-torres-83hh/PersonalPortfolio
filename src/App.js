@@ -388,7 +388,7 @@ function Experience() {
     },
     {
       title: "Full Stack Developer",
-      company: "ArkanoSoft",
+      company: "Arkano Software",
       location: "Montevideo, Uruguay",
       dates: "Oct 2016 – Aug 2017",
       description: [
