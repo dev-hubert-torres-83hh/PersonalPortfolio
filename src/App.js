@@ -1,149 +1,253 @@
 import React, { useState } from 'react';
 
+// Shared building blocks -------------------------------------------------
+
+function SectionHeading({ number, label, title }) {
+  return (
+    <div className="mb-10">
+      <p className="eyebrow mb-3">
+        <span className="text-petrol">{number}</span> / {label}
+      </p>
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function Bullets({ items, className = '' }) {
+  return (
+    <ul className={`space-y-3 text-[15px] leading-relaxed text-ink/80 ${className}`}>
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-3">
+          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-petrol" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Main App Component
 function App() {
   return (
-    <div className="p-4 sm:p-8 md:p-12 lg:p-16 bg-gray-50 text-gray-800 font-inter">
-      <Header />
-      <FeaturedProject />
-      <ResguixProject />
-      <Skills />
-      <Experience />
-      <EducationCertifications />
-      <ContactSection />
+    <div className="min-h-screen bg-paper text-ink font-sans">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-petrol focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main" className="mx-auto max-w-5xl px-5 sm:px-8">
+        <Header />
+        <FeaturedProject />
+        <ResguixProject />
+        <Skills />
+        <Experience />
+        <EducationCertifications />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );
 }
 
+// Top navigation
+function Nav() {
+  const links = [
+    ['Projects', '#projects'],
+    ['Skills', '#skills'],
+    ['Experience', '#experience'],
+    ['Education', '#education'],
+    ['Contact', '#contact'],
+  ];
+  return (
+    <nav
+      aria-label="Main"
+      className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur"
+    >
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3 sm:px-8">
+        <a href="#top" className="font-display text-base font-semibold tracking-tight">
+          Hubert Torres Pozo
+        </a>
+        <ul className="hidden items-center gap-6 sm:flex">
+          {links.map(([label, href]) => (
+            <li key={href}>
+              <a
+                href={href}
+                className="text-sm font-medium text-muted transition-colors hover:text-petrol"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
 // Header Component
 function Header() {
+  const stats = [
+    ['15', 'years in software development'],
+    ['3', 'continents with systems in production'],
+    ['~7', 'years as Looker Tech Lead at inswitch'],
+  ];
   return (
-    <header className="text-center mb-16">
-      <div className="mb-6">
-        <img
-          src="screenshot_1.jpg"
-          alt="Hubert Torres Pozo"
-          className="w-40 h-40 rounded-full mx-auto object-cover shadow-lg border-4 border-white"
-        />
+    <header id="top" className="py-14 sm:py-20">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
+        <div>
+          <p className="eyebrow mb-5">Austin, TX · Open to remote or hybrid</p>
+          <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Hubert Torres Pozo
+          </h1>
+          <p className="mt-4 font-display text-xl font-medium text-petrol sm:text-2xl">
+            Senior Data Engineer | Applied AI | Python &amp; PySpark | Looker Tech Lead
+          </p>
+          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-ink/75">
+            Data Engineer with 15 years in software development, focused on Python/PySpark pipelines,
+            Looker BI at scale, and applied AI (RAG and multi-agent systems). The last several years
+            have been in Azure's Data Lakehouse stack — Databricks, Azure Data Factory, Delta Lake —
+            building pipelines that hold up under production loads. On the BI side, I led Looker's full
+            implementation at inswitch for nearly 7 years, from LookML data modeling to Git-based
+            governance workflows across multiple business units. I've shipped in production across 3
+            continents. I founded and lead Eleguix and Resguix, two multi-tenant platforms that use AI.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="https://www.linkedin.com/in/hubert-torres-pozo-250538127"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-petrol px-6 text-sm font-semibold text-white transition-colors hover:bg-petrol-dark"
+            >
+              View LinkedIn
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center rounded-md border border-[#8A8880] bg-white px-6 text-sm font-semibold text-ink transition-colors hover:border-petrol hover:text-petrol"
+            >
+              Contact Me
+            </a>
+          </div>
+        </div>
+        <div className="relative mx-auto md:mx-0">
+          <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl border-2 border-crimson" />
+          <img
+            src="screenshot_1.jpg"
+            alt="Hubert Torres Pozo"
+            className="relative h-56 w-56 rounded-3xl object-cover sm:h-64 sm:w-64"
+          />
+        </div>
       </div>
-      <h1 className="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-300 leading-tight mb-4">
-        Hubert Torres Pozo
-      </h1>
-      <p className="text-xl sm:text-2xl text-gray-700 mb-6">
-        Senior Data Engineer | Applied AI | Python &amp; PySpark | Looker Tech Lead
-      </p>
-      <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-        Data Engineer with 15 years in software development, focused on Python/PySpark pipelines,
-        Looker BI at scale, and applied AI (RAG and multi-agent systems). The last several years
-        have been in Azure's Data Lakehouse stack — Databricks, Azure Data Factory, Delta Lake —
-        building pipelines that hold up under production loads. On the BI side, I led Looker's full
-        implementation at inswitch for nearly 7 years, from LookML data modeling to Git-based
-        governance workflows across multiple business units. I've shipped in production across 3
-        continents. I founded and lead Eleguix and Resguix, two multi-tenant platforms that use AI.
-      </p>
-      <div className="mt-8 flex justify-center space-x-4">
-        <a
-          href="https://www.linkedin.com/in/hubert-torres-pozo-250538127"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-400 shadow-lg hover:opacity-90 transition-opacity"
-        >
-          View LinkedIn
-        </a>
-        <a
-          href="#contact"
-          className="inline-block px-6 py-3 rounded-xl font-semibold text-white bg-gray-700 shadow-lg hover:bg-gray-800 transition-colors"
-        >
-          Contact Me
-        </a>
-      </div>
+
+      <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+        {stats.map(([value, label]) => (
+          <div key={label} className="bg-white px-6 py-5">
+            <dt className="font-display text-4xl font-semibold tracking-tight text-petrol">{value}</dt>
+            <dd className="mt-1 text-sm text-muted">{label}</dd>
+          </div>
+        ))}
+      </dl>
     </header>
   );
 }
 
 // Featured Project Component
 function FeaturedProject() {
+  const problem = [
+    'Linen kept disappearing, and every lost item was a replacement cost nobody had budgeted for.',
+    'Nobody had a real-time view of stock, so the team was stuck guessing between shortages and excess.',
+    'Staff lost hours every week to manual counts, exactly the kind of task sensors handle better.',
+  ];
+  const results = [
+    <>Linen inventory losses dropped by about <strong className="font-semibold text-ink">20%</strong>.</>,
+    <>ETL/ELT pipelines on Databricks and Azure Data Factory cut data processing time by <strong className="font-semibold text-ink">75%</strong>.</>,
+    'For the first time, operations teams could see inventory levels change in real time instead of waiting on a manual count.',
+  ];
+  const architecture = [
+    {
+      title: 'IoT and Hardware',
+      accent: 'border-t-bronze',
+      items: [
+        'Raspberry Pi units handle automatic control at each station.',
+        'Weight sensors track inventory changes as they happen, no manual counts needed.',
+      ],
+    },
+    {
+      title: 'Backend and Cloud',
+      accent: 'border-t-petrol',
+      items: [
+        'A .NET API runs the core backend microservice.',
+        'Azure Kubernetes hosts and scales that cluster.',
+        'SQL Server, running serverless, covers both the OLTP and warehouse workloads.',
+      ],
+    },
+    {
+      title: 'Frontend and BI',
+      accent: 'border-t-crimson',
+      items: [
+        'Angular powers the web frontend.',
+        'Power BI dashboards are embedded directly in the app, not bolted on as a separate tool.',
+        'Each hotel location runs its own multi-tenant configuration.',
+      ],
+    },
+  ];
+  const whatWorked = [
+    'Weight sensors beat manual counts on accuracy, and nobody has to stand there counting.',
+    'Going all-in on Azure (Databricks plus Data Factory) meant no custom infrastructure to handle the data volume.',
+    'Embedding Power BI directly in the app kept operations managers from opening a separate BI tool.',
+    'Building multi-tenant from day one let each hotel location run independently, without extra engineering later.',
+    'Agents reach the backend only through a custom MCP server, so every action is checked against the signed user token.',
+  ];
+
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
-        Featured Project: Laundry Metric
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto">
-        <h3 className="text-3xl font-semibold text-gray-800 mb-6">
-          Laundry Metric: IoT Linen Management System
-        </h3>
-        <p className="text-lg text-gray-700 mb-6">
-          I built <strong className="font-semibold">"Laundry Metric"</strong> — an IoT and
+    <section id="projects" className="py-12 sm:py-16">
+      <SectionHeading number="01" label="Featured project" title="Laundry Metric: IoT Linen Management System" />
+
+      <div className="card p-6 sm:p-10">
+        <p className="max-w-3xl text-lg leading-relaxed text-ink/80">
+          I built <strong className="font-semibold text-ink">"Laundry Metric"</strong> — an IoT and
           cloud-based system that automates linen tracking in hotels and hospitality businesses.
           The stack ran on Raspberry Pi weight sensors feeding real-time data into an Azure
           Data Lakehouse, with a .NET API backend, Angular frontend, and Power BI dashboards
           for operations teams.
         </p>
-        <p className="text-lg text-gray-700 mb-6">
-          In 2026 the product evolved into Eleguix, a multi-tenant IoT and AI operations platform
-          that now also serves property management. It adds a multi-agent layer built in n8n with
-          Google Gemini, a custom MCP server, and vector RAG over documents. GraphRAG is in
-          implementation.
-        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <div className="mt-8 rounded-xl bg-ink p-6 text-white sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-bronze">2026 · Evolution</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-white/85">
+            In 2026 the product evolved into Eleguix, a multi-tenant IoT and AI operations platform
+            that now also serves property management. It adds a multi-agent layer built in n8n with
+            Google Gemini, a custom MCP server, and vector RAG over documents. GraphRAG is in
+            implementation.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
           <div>
-            <h4 className="text-2xl font-semibold text-gray-800 mb-4">The Problem</h4>
-            <ul className="list-disc list-inside text-gray-700 space-y-2">
-              <li>Linen kept disappearing, and every lost item was a replacement cost nobody had budgeted for.</li>
-              <li>Nobody had a real-time view of stock, so the team was stuck guessing between shortages and excess.</li>
-              <li>Staff lost hours every week to manual counts, exactly the kind of task sensors handle better.</li>
-            </ul>
+            <h3 className="font-display text-xl font-semibold">The Problem</h3>
+            <Bullets items={problem} className="mt-4" />
           </div>
           <div>
-            <h4 className="text-2xl font-semibold text-gray-800 mb-4">Results</h4>
-            <ul className="list-disc list-inside text-gray-700 space-y-2">
-              <li>Linen inventory losses dropped by about <strong className="font-semibold">20%</strong>.</li>
-              <li>ETL/ELT pipelines on Databricks and Azure Data Factory cut data processing time by <strong className="font-semibold">75%</strong>.</li>
-              <li>For the first time, operations teams could see inventory levels change in real time instead of waiting on a manual count.</li>
-            </ul>
+            <h3 className="font-display text-xl font-semibold">Results</h3>
+            <Bullets items={results} className="mt-4" />
           </div>
         </div>
 
-        <h4 className="text-2xl font-semibold text-gray-800 mb-4">Architecture and Key Technologies</h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-gray-700 mb-8">
-          <div className="p-4 bg-blue-50 rounded-lg shadow-sm">
-            <h5 className="font-bold text-lg text-blue-800 mb-2">IoT and Hardware</h5>
-            <ul className="list-disc list-inside text-sm space-y-1">
-              <li>Raspberry Pi units handle automatic control at each station.</li>
-              <li>Weight sensors track inventory changes as they happen, no manual counts needed.</li>
-            </ul>
-            <img src="https://placehold.co/400x200/E0F2FE/0284C7?text=Raspberry+Pi+Device" alt="Raspberry Pi Device with Sensors" className="mt-4 rounded-md shadow-md w-full h-auto" />
-          </div>
-          <div className="p-4 bg-green-50 rounded-lg shadow-sm">
-            <h5 className="font-bold text-lg text-green-800 mb-2">Backend and Cloud</h5>
-            <ul className="list-disc list-inside text-sm space-y-1">
-              <li>A .NET API runs the core backend microservice.</li>
-              <li>Azure Kubernetes hosts and scales that cluster.</li>
-              <li>SQL Server, running serverless, covers both the OLTP and warehouse workloads.</li>
-            </ul>
-            <img src="https://placehold.co/400x200/E0F2FE/0284C7?text=Azure+Data+Factory+Dashboard" alt="Azure Data Factory Dashboard" className="mt-4 rounded-md shadow-md w-full h-auto" />
-          </div>
-          <div className="p-4 bg-purple-50 rounded-lg shadow-sm">
-            <h5 className="font-bold text-lg text-purple-800 mb-2">Frontend and BI</h5>
-            <ul className="list-disc list-inside text-sm space-y-1">
-              <li>Angular powers the web frontend.</li>
-              <li>Power BI dashboards are embedded directly in the app, not bolted on as a separate tool.</li>
-              <li>Each hotel location runs its own multi-tenant configuration.</li>
-            </ul>
-            <img src="https://placehold.co/400x200/E0F2FE/0284C7?text=Power+BI+Dashboards" alt="Power BI Dashboards" className="mt-4 rounded-md shadow-md w-full h-auto" />
-          </div>
+        <h3 className="mt-12 font-display text-xl font-semibold">Architecture and Key Technologies</h3>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {architecture.map((block) => (
+            <div key={block.title} className={`rounded-xl border border-line border-t-4 bg-paper p-5 ${block.accent}`}>
+              <h4 className="font-display text-base font-semibold">{block.title}</h4>
+              <Bullets items={block.items} className="mt-3 !text-sm" />
+            </div>
+          ))}
         </div>
 
-        <h4 className="text-2xl font-semibold text-gray-800 mb-4">What Made It Work</h4>
-        <ul className="list-disc list-inside text-gray-700 space-y-2">
-          <li>Weight sensors beat manual counts on accuracy, and nobody has to stand there counting.</li>
-          <li>Going all-in on Azure (Databricks plus Data Factory) meant no custom infrastructure to handle the data volume.</li>
-          <li>Embedding Power BI directly in the app kept operations managers from opening a separate BI tool.</li>
-          <li>Building multi-tenant from day one let each hotel location run independently, without extra engineering later.</li>
-          <li>Agents reach the backend only through a custom MCP server, so every action is checked against the signed user token.</li>
-        </ul>
+        <h3 className="mt-12 font-display text-xl font-semibold">What Made It Work</h3>
+        <Bullets items={whatWorked} className="mt-4" />
       </div>
     </section>
   );
@@ -151,21 +255,21 @@ function FeaturedProject() {
 
 // Resguix Component
 function ResguixProject() {
+  const items = [
+    'I lead a multi-agent AI engineering team covering back end, front end, DevOps, security review, and red team.',
+    'Security is part of the design: mandatory 2FA, role-based access, per-document encryption, antivirus scanning on uploads, audit logging, and encrypted backups with scheduled restore tests.',
+  ];
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
-        Also Building: Resguix
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto">
-        <p className="text-lg text-gray-700 mb-4">
+    <section className="pb-12 sm:pb-16">
+      <div className="card border-l-4 border-l-petrol p-6 sm:p-10">
+        <p className="eyebrow mb-3">Also building</p>
+        <h2 className="font-display text-3xl font-semibold tracking-tight">Resguix</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink/80">
           Resguix is a multi-tenant SaaS for U.S. accounting and law firms: a secure client portal
           with AI-assisted document management. It is in production and pre-launch, built on
           FastAPI, PostgreSQL with pgvector, Next.js, and Docker.
         </p>
-        <ul className="list-disc list-inside text-gray-700 space-y-2">
-          <li>I lead a multi-agent AI engineering team covering back end, front end, DevOps, security review, and red team.</li>
-          <li>Security is part of the design: mandatory 2FA, role-based access, per-document encryption, antivirus scanning on uploads, audit logging, and encrypted backups with scheduled restore tests.</li>
-        </ul>
+        <Bullets items={items} className="mt-6" />
       </div>
     </section>
   );
@@ -173,49 +277,70 @@ function ResguixProject() {
 
 // Skills Component
 function Skills() {
-  const skillsData = {
-    "Data Engineering & BI": [
-      "Python", "PySpark", "Looker / LookML", "Azure Databricks", "Azure Data Factory",
-      "Azure Synapse Analytics", "Azure Data Lake", "Azure SQL Database", "Azure Cosmos DB",
-      "Power BI", "Tableau", "SQL", "PostgreSQL", "Oracle",
-      "ETL/ELT", "Dimensional Modeling", "Data Warehousing", "Statistics", "AI-Assisted Analytics (NL-to-Query)"
-    ],
-    "Applied AI / GenAI Engineering": [
-      "LLMs (GPT-4, Claude, Gemini)", "Prompt Engineering", "RAG Architecture (Vector RAG)",
-      "Vector Embeddings & Semantic Search", "AI Agents & Tool-Calling",
-      "Multi-Agent Orchestration", "MCP Servers (FastMCP)",
-      "No-Code Orchestration (n8n, Make, Zapier)", "Multimodal AI (OCR, Whisper)",
-      "AI Governance (EU AI Act, GDPR)"
-    ],
-    "Full-Stack Development & Cloud": [
-      ".NET", "C#", "Angular", "FastAPI", "Next.js", "React", "TypeScript", "JavaScript", "APIs",
-      "Kubernetes", "Docker", "Docker Compose", "Linux Server Hardening", "Microservices", "Azure Cloud", "IoT (Raspberry Pi, Weight Sensors)"
-    ],
-    "Other Languages & Tools": [
-      "Java", "C++", "Git", "MySQL", "HDInsight"
-    ]
-  };
+  const skillsData = [
+    {
+      category: 'Data Engineering & BI',
+      ai: false,
+      skills: [
+        'Python', 'PySpark', 'Looker / LookML', 'Azure Databricks', 'Azure Data Factory',
+        'Azure Synapse Analytics', 'Azure Data Lake', 'Azure SQL Database', 'Azure Cosmos DB',
+        'Power BI', 'Tableau', 'SQL', 'PostgreSQL', 'Oracle',
+        'ETL/ELT', 'Dimensional Modeling', 'Data Warehousing', 'Statistics', 'AI-Assisted Analytics (NL-to-Query)',
+      ],
+    },
+    {
+      category: 'Applied AI / GenAI Engineering',
+      ai: true,
+      skills: [
+        'LLMs (GPT-4, Claude, Gemini)', 'Prompt Engineering', 'RAG Architecture (Vector RAG)',
+        'Vector Embeddings & Semantic Search', 'AI Agents & Tool-Calling',
+        'Multi-Agent Orchestration', 'MCP Servers (FastMCP)',
+        'No-Code Orchestration (n8n, Make, Zapier)', 'Multimodal AI (OCR, Whisper)',
+        'AI Governance (EU AI Act, GDPR)',
+      ],
+    },
+    {
+      category: 'Full-Stack Development & Cloud',
+      ai: false,
+      skills: [
+        '.NET', 'C#', 'Angular', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'JavaScript', 'APIs',
+        'Kubernetes', 'Docker', 'Docker Compose', 'Linux Server Hardening', 'Microservices',
+        'Azure Cloud', 'IoT (Raspberry Pi, Weight Sensors)',
+      ],
+    },
+    {
+      category: 'Other Languages & Tools',
+      ai: false,
+      skills: ['Java', 'C++', 'Git', 'MySQL', 'HDInsight'],
+    },
+  ];
 
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
-        Technical Skills
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {Object.entries(skillsData).map(([category, skills]) => (
-            <div key={category}>
-              <h3 className="text-2xl font-semibold text-gray-800 mb-4">{category}</h3>
-              <div className="flex flex-wrap gap-2">
-                {skills.map(skill => (
-                  <span key={skill} className="bg-blue-100 text-blue-800 px-3 py-1.5 rounded-full text-sm font-medium">
-                    {skill}
-                  </span>
-                ))}
-              </div>
+    <section id="skills" className="py-12 sm:py-16">
+      <SectionHeading number="02" label="Skills" title="Technical Skills" />
+      <div className="grid gap-5 md:grid-cols-2">
+        {skillsData.map(({ category, ai, skills }) => (
+          <div
+            key={category}
+            className={`rounded-2xl border p-6 ${ai ? 'border-bronze/40 bg-bronze-tint' : 'border-line bg-white'}`}
+          >
+            <h3 className="font-display text-lg font-semibold">{category}</h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className={`rounded-md border px-2.5 py-1 font-mono text-xs ${
+                    ai
+                      ? 'border-bronze/40 bg-white text-bronze-text'
+                      : 'border-petrol/15 bg-petrol-tint text-petrol'
+                  }`}
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -229,6 +354,7 @@ function Experience() {
       company: "Eleguix (formerly Laundry Metric) and Resguix, Independent",
       location: "",
       dates: "Oct 2026 – Present",
+      current: true,
       description: [
         "Led the evolution of Laundry Metric into Eleguix, a multi-tenant IoT and AI platform for operations in hospitality and property management.",
         "Designed the multi-agent layer in n8n with Google Gemini. A planner agent verifies the user's token and routes requests to specialized agents (stock, property management, lost and found, photo analysis), and a prompt-injection classifier screens every request. Directed the AI agent teams that implemented it.",
@@ -241,6 +367,7 @@ function Experience() {
       company: "SCALATER (Contract)",
       location: "Austin, TX",
       dates: "Feb 2024 – Present",
+      current: true,
       description: [
         "Built ETL/ELT pipelines in Databricks (Python/PySpark + Azure Data Factory) to process high-frequency IoT time-series data — cut processing time by 75%.",
         "Wrote Python ingestion and transformation logic for real-time streams from Raspberry Pi and weight sensors, feeding a centralized Azure Data Lakehouse.",
@@ -291,23 +418,30 @@ function Experience() {
   ];
 
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
-        Work Experience
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto space-y-8">
+    <section id="experience" className="py-12 sm:py-16">
+      <SectionHeading number="03" label="Experience" title="Work Experience" />
+      <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-8">
         {experienceData.map((job, index) => (
-          <div key={index}>
-            <h3 className="text-2xl font-semibold text-gray-800">{job.title}</h3>
-            <p className="text-lg text-gray-600">{job.company}{job.location ? ` · ${job.location}` : ''} | {job.dates}</p>
-            <ul className="list-disc list-inside text-gray-700 space-y-1 mt-2">
-              {job.description.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </div>
+          <li key={index} className="relative">
+            <span
+              aria-hidden="true"
+              className={`absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-paper sm:-left-[39px] ${
+                job.current ? 'bg-petrol' : 'bg-[#8A8880]'
+              }`}
+            />
+            <div className="card p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-display text-xl font-semibold">{job.title}</h3>
+                <p className="font-mono text-xs text-muted">{job.dates}</p>
+              </div>
+              <p className="mt-1 text-[15px] font-medium text-petrol">
+                {job.company}{job.location ? ` · ${job.location}` : ''}
+              </p>
+              <Bullets items={job.description} className="mt-4" />
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -342,28 +476,31 @@ function EducationCertifications() {
   ];
 
   return (
-    <section className="mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
-        Education &amp; Certifications
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <h3 className="text-2xl font-semibold text-gray-800 mb-4">Education</h3>
-          <ul className="list-disc list-inside text-gray-700 space-y-2">
+    <section id="education" className="py-12 sm:py-16">
+      <SectionHeading number="04" label="Education" title="Education & Certifications" />
+      <div className="grid gap-5 md:grid-cols-2">
+        <div className="card p-6">
+          <h3 className="font-display text-lg font-semibold">Education</h3>
+          <ul className="mt-5 space-y-5">
             {educationData.map((edu, index) => (
-              <li key={index}>
-                <strong className="font-semibold">{edu.degree}</strong><br />
-                {edu.location ? `${edu.university} — ${edu.location}` : edu.university}<br />
-                <em>{edu.dates}</em>
+              <li key={index} className="border-l-2 border-petrol pl-4">
+                <p className="font-semibold leading-snug">{edu.degree}</p>
+                <p className="mt-1 text-[15px] text-ink/75">
+                  {edu.location ? `${edu.university} — ${edu.location}` : edu.university}
+                </p>
+                <p className="mt-1 font-mono text-xs text-muted">{edu.dates}</p>
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <h3 className="text-2xl font-semibold text-gray-800 mb-4">Certifications</h3>
-          <ul className="list-disc list-inside text-gray-700 space-y-2">
+        <div className="card p-6">
+          <h3 className="font-display text-lg font-semibold">Certifications</h3>
+          <ul className="mt-5 space-y-3 text-[15px] leading-snug text-ink/80">
             {certificationsData.map((cert, index) => (
-              <li key={index}>{cert}</li>
+              <li key={index} className="flex gap-3">
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-bronze" />
+                <span>{cert}</span>
+              </li>
             ))}
           </ul>
         </div>
@@ -386,54 +523,48 @@ function ContactSection() {
   const [emailRevealed, setEmailRevealed] = useState(false);
   const [phoneRevealed, setPhoneRevealed] = useState(false);
 
+  const revealButton =
+    'min-h-[44px] rounded-md border border-petrol-light/50 px-4 font-mono text-sm text-petrol-light transition-colors hover:bg-petrol-light/10';
+  const revealed = 'font-mono text-lg text-petrol-light underline-offset-4 hover:underline';
+
   return (
-    <section id="contact" className="text-center mb-16">
-      <h2 className="text-4xl font-bold text-gray-900 mb-10">
-        Contact Me
-      </h2>
-      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-2xl mx-auto">
-        <p className="text-lg text-gray-700 mb-6">
+    <section id="contact" className="py-12 sm:py-16">
+      <div className="rounded-3xl bg-ink p-8 text-white sm:p-12">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-petrol-light">05 / Contact</p>
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Contact Me</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
           Based in Austin, TX. Open to Senior AI Engineer and AI-focused Data Engineering roles,
           remote or hybrid. Feel free to reach out directly.
         </p>
 
-        <div className="space-y-4">
-          <div className="flex items-center justify-center gap-3">
-            <span className="text-xl font-semibold text-gray-800">Email:</span>
-            {emailRevealed ? (
-              <a
-                href={`mailto:${decode(_e)}`}
-                className="text-blue-600 hover:underline text-xl"
-              >
-                {decode(_e)}
-              </a>
-            ) : (
-              <button
-                onClick={() => setEmailRevealed(true)}
-                className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors font-medium"
-              >
-                Click to reveal email
-              </button>
-            )}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Email</p>
+            <div className="mt-2">
+              {emailRevealed ? (
+                <a href={`mailto:${decode(_e)}`} className={revealed}>
+                  {decode(_e)}
+                </a>
+              ) : (
+                <button onClick={() => setEmailRevealed(true)} className={revealButton}>
+                  Click to reveal email
+                </button>
+              )}
+            </div>
           </div>
-
-          <div className="flex items-center justify-center gap-3">
-            <span className="text-xl font-semibold text-gray-800">Phone:</span>
-            {phoneRevealed ? (
-              <a
-                href={`tel:${decode(_p)}`}
-                className="text-blue-600 hover:underline text-xl"
-              >
-                {decode(_p)}
-              </a>
-            ) : (
-              <button
-                onClick={() => setPhoneRevealed(true)}
-                className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors font-medium"
-              >
-                Click to reveal phone
-              </button>
-            )}
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Phone</p>
+            <div className="mt-2">
+              {phoneRevealed ? (
+                <a href={`tel:${decode(_p)}`} className={revealed}>
+                  {decode(_p)}
+                </a>
+              ) : (
+                <button onClick={() => setPhoneRevealed(true)} className={revealButton}>
+                  Click to reveal phone
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -444,8 +575,8 @@ function ContactSection() {
 // Footer Component
 function Footer() {
   return (
-    <footer className="text-center text-gray-500 text-sm py-8">
-      <p>&copy; 2026 Hubert Torres Pozo. All rights reserved.</p>
+    <footer className="mx-auto max-w-5xl px-5 py-10 text-center sm:px-8">
+      <p className="font-mono text-xs text-muted">&copy; 2026 Hubert Torres Pozo. All rights reserved.</p>
     </footer>
   );
 }
