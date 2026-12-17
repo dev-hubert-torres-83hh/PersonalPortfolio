@@ -6,6 +6,7 @@ function App() {
     <div className="p-4 sm:p-8 md:p-12 lg:p-16 bg-gray-50 text-gray-800 font-inter">
       <Header />
       <FeaturedProject />
+      <ResguixProject />
       <Skills />
       <Experience />
       <EducationCertifications />
@@ -30,15 +31,16 @@ function Header() {
         Hubert Torres Pozo
       </h1>
       <p className="text-xl sm:text-2xl text-gray-700 mb-6">
-        Senior Data Engineer | Python &amp; PySpark | Looker Tech Lead
+        Senior Data Engineer | Applied AI | Python &amp; PySpark | Looker Tech Lead
       </p>
       <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-        Data Engineer with 15 years in software development, focused on Python/PySpark pipelines
-        and Looker BI at scale. The last several years have been in Azure's Data Lakehouse stack —
-        Databricks, Azure Data Factory, Delta Lake — building pipelines that hold up under production
-        loads. On the BI side, I led Looker's full implementation at inswitch for nearly 7 years,
-        from LookML data modeling to Git-based governance workflows across multiple business units.
-        I've shipped in production across 3 continents.
+        Data Engineer with 15 years in software development, focused on Python/PySpark pipelines,
+        Looker BI at scale, and applied AI (RAG and multi-agent systems). The last several years
+        have been in Azure's Data Lakehouse stack — Databricks, Azure Data Factory, Delta Lake —
+        building pipelines that hold up under production loads. On the BI side, I led Looker's full
+        implementation at inswitch for nearly 7 years, from LookML data modeling to Git-based
+        governance workflows across multiple business units. I've shipped in production across 3
+        continents. I founded and lead Eleguix and Resguix, two multi-tenant platforms that use AI.
       </p>
       <div className="mt-8 flex justify-center space-x-4">
         <a
@@ -74,9 +76,15 @@ function FeaturedProject() {
         <p className="text-lg text-gray-700 mb-6">
           I built <strong className="font-semibold">"Laundry Metric"</strong> — an IoT and
           cloud-based system that automates linen tracking in hotels and hospitality businesses.
-          The stack runs on Raspberry Pi weight sensors feeding real-time data into an Azure
+          The stack ran on Raspberry Pi weight sensors feeding real-time data into an Azure
           Data Lakehouse, with a .NET API backend, Angular frontend, and Power BI dashboards
           for operations teams.
+        </p>
+        <p className="text-lg text-gray-700 mb-6">
+          In 2026 the product evolved into Eleguix, a multi-tenant IoT and AI operations platform
+          that now also serves property management. It adds a multi-agent layer built in n8n with
+          Google Gemini, a custom MCP server, and vector RAG over documents. GraphRAG is in
+          implementation.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -134,6 +142,29 @@ function FeaturedProject() {
           <li>Going all-in on Azure (Databricks plus Data Factory) meant no custom infrastructure to handle the data volume.</li>
           <li>Embedding Power BI directly in the app kept operations managers from opening a separate BI tool.</li>
           <li>Building multi-tenant from day one let each hotel location run independently, without extra engineering later.</li>
+          <li>Agents reach the backend only through a custom MCP server, so every action is checked against the signed user token.</li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Resguix Component
+function ResguixProject() {
+  return (
+    <section className="mb-16">
+      <h2 className="text-4xl font-bold text-gray-900 text-center mb-10">
+        Also Building: Resguix
+      </h2>
+      <div className="bg-white p-8 rounded-3xl shadow-xl max-w-6xl mx-auto">
+        <p className="text-lg text-gray-700 mb-4">
+          Resguix is a multi-tenant SaaS for U.S. accounting and law firms: a secure client portal
+          with AI-assisted document management. It is in production and pre-launch, built on
+          FastAPI, PostgreSQL with pgvector, Next.js, and Docker.
+        </p>
+        <ul className="list-disc list-inside text-gray-700 space-y-2">
+          <li>I lead a multi-agent AI engineering team covering back end, front end, DevOps, security review, and red team.</li>
+          <li>Security is part of the design: mandatory 2FA, role-based access, per-document encryption, antivirus scanning on uploads, audit logging, and encrypted backups with scheduled restore tests.</li>
         </ul>
       </div>
     </section>
@@ -150,14 +181,15 @@ function Skills() {
       "ETL/ELT", "Dimensional Modeling", "Data Warehousing", "Statistics", "AI-Assisted Analytics (NL-to-Query)"
     ],
     "Applied AI / GenAI Engineering": [
-      "LLMs (GPT-4, Claude, Gemini)", "Prompt Engineering", "RAG Architecture",
+      "LLMs (GPT-4, Claude, Gemini)", "Prompt Engineering", "RAG Architecture (Vector RAG)",
       "Vector Embeddings & Semantic Search", "AI Agents & Tool-Calling",
+      "Multi-Agent Orchestration", "MCP Servers (FastMCP)",
       "No-Code Orchestration (n8n, Make, Zapier)", "Multimodal AI (OCR, Whisper)",
       "AI Governance (EU AI Act, GDPR)"
     ],
     "Full-Stack Development & Cloud": [
-      ".NET", "C#", "Angular", "JavaScript", "APIs", "Kubernetes", "Docker",
-      "Microservices", "Azure Cloud", "IoT (Raspberry Pi, Weight Sensors)"
+      ".NET", "C#", "Angular", "FastAPI", "Next.js", "React", "TypeScript", "JavaScript", "APIs",
+      "Kubernetes", "Docker", "Docker Compose", "Linux Server Hardening", "Microservices", "Azure Cloud", "IoT (Raspberry Pi, Weight Sensors)"
     ],
     "Other Languages & Tools": [
       "Java", "C++", "Git", "MySQL", "HDInsight"
@@ -192,6 +224,18 @@ function Skills() {
 // Experience Component
 function Experience() {
   const experienceData = [
+    {
+      title: "Founder & Technical Lead",
+      company: "Eleguix (formerly Laundry Metric) and Resguix, Independent",
+      location: "",
+      dates: "Oct 2026 – Present",
+      description: [
+        "Led the evolution of Laundry Metric into Eleguix, a multi-tenant IoT and AI platform for operations in hospitality and property management.",
+        "Designed the multi-agent layer in n8n with Google Gemini. A planner agent verifies the user's token and routes requests to specialized agents (stock, property management, lost and found, photo analysis), and a prompt-injection classifier screens every request. Directed the AI agent teams that implemented it.",
+        "Defined a Python MCP server (FastMCP) as the agents' only path to the backend, with allowlisted operations and tenant isolation enforced from the signed user token.",
+        "Architected vector RAG for the platform's documents. GraphRAG for business relationships and analytics is in implementation.",
+      ],
+    },
     {
       title: "Data Engineer & Full-Stack Developer",
       company: "SCALATER (Contract)",
@@ -255,7 +299,7 @@ function Experience() {
         {experienceData.map((job, index) => (
           <div key={index}>
             <h3 className="text-2xl font-semibold text-gray-800">{job.title}</h3>
-            <p className="text-lg text-gray-600">{job.company} · {job.location} | {job.dates}</p>
+            <p className="text-lg text-gray-600">{job.company}{job.location ? ` · ${job.location}` : ''} | {job.dates}</p>
             <ul className="list-disc list-inside text-gray-700 space-y-1 mt-2">
               {job.description.map((item, idx) => (
                 <li key={idx}>{item}</li>
@@ -349,7 +393,7 @@ function ContactSection() {
       </h2>
       <div className="bg-white p-8 rounded-3xl shadow-xl max-w-2xl mx-auto">
         <p className="text-lg text-gray-700 mb-6">
-          Based in Austin, TX. Open to Senior Data Engineer and BI Lead roles —
+          Based in Austin, TX. Open to Senior AI Engineer and AI-focused Data Engineering roles,
           remote or hybrid. Feel free to reach out directly.
         </p>
 
@@ -401,7 +445,7 @@ function ContactSection() {
 function Footer() {
   return (
     <footer className="text-center text-gray-500 text-sm py-8">
-      <p>&copy; 2025 Hubert Torres Pozo. All rights reserved.</p>
+      <p>&copy; 2026 Hubert Torres Pozo. All rights reserved.</p>
     </footer>
   );
 }
