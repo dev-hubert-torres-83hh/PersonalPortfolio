@@ -92,7 +92,6 @@ function Nav() {
 function Header() {
   const stats = [
     ['15', 'years in software development'],
-    ['3', 'continents with systems in production'],
     ['~7', 'years as Looker Tech Lead at inswitch'],
   ];
   return (
@@ -112,8 +111,8 @@ function Header() {
             have been in Azure's Data Lakehouse stack — Databricks, Azure Data Factory, Delta Lake —
             building pipelines that hold up under production loads. On the BI side, I led Looker's full
             implementation at inswitch for nearly 7 years, from LookML data modeling to Git-based
-            governance workflows across multiple business units. I've shipped in production across 3
-            continents. I founded and lead Eleguix and Resguix, two multi-tenant platforms that use AI.
+            governance workflows across multiple business units. I founded and lead Eleguix and
+            Resguix, two multi-tenant platforms that use AI.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -142,7 +141,7 @@ function Header() {
         </div>
       </div>
 
-      <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+      <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         {stats.map(([value, label]) => (
           <div key={label} className="bg-white px-6 py-5">
             <dt className="font-display text-4xl font-semibold tracking-tight text-petrol">{value}</dt>
