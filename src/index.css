@@ -2,8 +2,34 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #1B4F5E;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+}
+
 @layer components {
-  .btn {
-    @apply px-4 py-2 bg-blue-500 text-white rounded;
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.12em] text-muted;
+  }
+  .card {
+    @apply bg-white border border-line rounded-2xl;
   }
 }
