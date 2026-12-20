@@ -116,7 +116,7 @@ function Header() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="https://www.linkedin.com/in/hubert-torres-pozo-250538127"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center rounded-md bg-petrol px-6 text-sm font-semibold text-white transition-colors hover:bg-petrol-dark"
@@ -508,23 +508,43 @@ function EducationCertifications() {
   );
 }
 
-// Obfuscated contact data (char codes, reversed)
-// To decode: reverse array, map charCodeAt back to char
-const _e = [109,111,99,46,108,105,97,109,103,64,116,111,100,97,110,114,111,116,114,101,98,117,104].reverse();
-const _p = [49,53,49,56,49,53,51,55,51,55,49,43].reverse();
+// Contact Section Component
+// No email or phone lives in this repo. Messages go through a Netlify Form
+// (declared in public/index.html) and arrive in the owner's inbox.
+const LINKEDIN_URL = 'https://www.linkedin.com/in/hubert-torres-pozo/';
 
-function decode(arr) {
-  return arr.map(c => String.fromCharCode(c)).join('');
+function encodeForm(data) {
+  return Object.keys(data)
+    .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
+    .join('&');
 }
 
-// Contact Section Component
 function ContactSection() {
-  const [emailRevealed, setEmailRevealed] = useState(false);
-  const [phoneRevealed, setPhoneRevealed] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [fields, setFields] = useState({ name: '', email: '', message: '', 'bot-field': '' });
 
-  const revealButton =
-    'min-h-[44px] rounded-md border border-petrol-light/50 px-4 font-mono text-sm text-petrol-light transition-colors hover:bg-petrol-light/10';
-  const revealed = 'font-mono text-lg text-petrol-light underline-offset-4 hover:underline';
+  const onChange = (e) => setFields({ ...fields, [e.target.name]: e.target.value });
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setStatus('sending');
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeForm({ 'form-name': 'contact', ...fields }),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      setStatus('sent');
+      setFields({ name: '', email: '', message: '', 'bot-field': '' });
+    } catch (err) {
+      setStatus('error');
+    }
+  };
+
+  const input =
+    'mt-2 w-full rounded-md border border-white/20 bg-white/5 px-4 py-3 text-base text-white placeholder-white/40 focus:border-petrol-light focus:outline-none';
+  const label = 'font-mono text-xs uppercase tracking-[0.12em] text-white/60';
 
   return (
     <section id="contact" className="py-12 sm:py-16">
@@ -533,38 +553,58 @@ function ContactSection() {
         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Contact Me</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
           Based in Austin, TX. Open to Senior AI Engineer and AI-focused Data Engineering roles,
-          remote or hybrid. Feel free to reach out directly.
+          remote or hybrid. Send me a message here or reach out on LinkedIn.
         </p>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Email</p>
-            <div className="mt-2">
-              {emailRevealed ? (
-                <a href={`mailto:${decode(_e)}`} className={revealed}>
-                  {decode(_e)}
-                </a>
-              ) : (
-                <button onClick={() => setEmailRevealed(true)} className={revealButton}>
-                  Click to reveal email
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
+          {status === 'sent' ? (
+            <p role="status" className="text-lg text-petrol-light">
+              Thanks. Your message was sent and I will reply soon.
+            </p>
+          ) : (
+            <form name="contact" method="POST" onSubmit={onSubmit} className="grid max-w-xl gap-5">
+              <p className="hidden">
+                <label>
+                  Do not fill this out: <input name="bot-field" value={fields['bot-field']} onChange={onChange} />
+                </label>
+              </p>
+              <label className={label}>
+                Name
+                <input name="name" required value={fields.name} onChange={onChange} className={input} />
+              </label>
+              <label className={label}>
+                Your email
+                <input name="email" type="email" required value={fields.email} onChange={onChange} className={input} />
+              </label>
+              <label className={label}>
+                Message
+                <textarea name="message" required rows={4} value={fields.message} onChange={onChange} className={input} />
+              </label>
+              <div className="flex items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="min-h-[44px] rounded-md bg-petrol-light px-6 font-semibold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+                >
+                  {status === 'sending' ? 'Sending...' : 'Send message'}
                 </button>
-              )}
-            </div>
-          </div>
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">Phone</p>
-            <div className="mt-2">
-              {phoneRevealed ? (
-                <a href={`tel:${decode(_p)}`} className={revealed}>
-                  {decode(_p)}
-                </a>
-              ) : (
-                <button onClick={() => setPhoneRevealed(true)} className={revealButton}>
-                  Click to reveal phone
-                </button>
-              )}
-            </div>
-          </div>
+                {status === 'error' && (
+                  <span role="alert" className="text-sm text-white/80">
+                    Something went wrong. Please try LinkedIn instead.
+                  </span>
+                )}
+              </div>
+            </form>
+          )}
+
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-petrol-light/50 px-6 font-mono text-sm text-petrol-light transition-colors hover:bg-petrol-light/10"
+          >
+            Message me on LinkedIn
+          </a>
         </div>
       </div>
     </section>
